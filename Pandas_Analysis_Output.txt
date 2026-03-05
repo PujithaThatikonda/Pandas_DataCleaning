@@ -1,0 +1,230 @@
+Executing task: c:\Users\pujitha\OneDrive\Desktop\Python\venv\Scripts\python.exe c:\Users\pujitha\OneDrive\Desktop\Python\Pandas_Analysis.py 
+
+TASK_1 :
+----------------------------------------------------------- 
+>>basic information
+
+<class 'pandas.DataFrame'>
+RangeIndex: 20 entries, 0 to 19
+Data columns (total 8 columns):
+ #   Column            Non-Null Count  Dtype
+---  ------            --------------  -----
+ 0   transaction_id    20 non-null     int64
+ 1   date              20 non-null     datetime64[us]
+ 2   region            17 non-null     str
+ 3   product_category  18 non-null     str
+ 4   sales_amount      16 non-null     float64       
+ 5   quantity          17 non-null     float64       
+ 6   customer_age      16 non-null     float64
+ 7   payment_method    17 non-null     str
+dtypes: datetime64[us](1), float64(3), int64(1), str(3)
+memory usage: 1.4 KB
+Basic information:None
+
+>>counting missing values in each column 
+
+transaction_id      0
+date                0
+region              3
+product_category    2
+sales_amount        4
+quantity            3
+customer_age        4
+payment_method      3
+dtype: int64
+
+TASK-2:Missing  Values Handling
+-------------------------------------------------------------------------
+
+>>>region & product_category filled the mode values in missing values
+
+   region product_category
+0   North      Electronics
+1   South         Clothing
+2    East         Clothing
+3    West            Books
+4   North      Electronics
+5   North             Home
+6   South         Clothing
+7   North            Books
+8    East      Electronics
+9    West         Clothing
+10  North             Home
+11  South         Clothing
+12   East            Books
+13   West      Electronics
+14  North             Home
+15  North         Clothing
+16   East            Books
+17   West      Electronics
+18  North             Home
+19  South         Clothing
+
+>>Sals_amount fill with median values
+
+0     1200.0
+1      450.0
+2      890.0
+3      725.0
+4     1500.0
+5      670.0
+6      725.0
+7      340.0
+8     2100.0
+9      780.0
+10     560.0
+11     725.0
+12     420.0
+13    1800.0
+14     920.0
+15     510.0
+16     380.0
+17     725.0
+18    1100.0
+19     640.0
+Name: sales_amount, dtype: float64
+
+>>quantity filled with forwardfill
+
+0     2.0
+1     5.0
+2     3.0
+3     1.0
+4     1.0
+5     4.0
+6     2.0
+7     3.0
+8     1.0
+9     5.0
+10    3.0
+11    2.0
+12    2.0
+13    1.0
+14    4.0
+15    3.0
+16    2.0
+17    1.0
+18    1.0
+19    4.0
+Name: quantity, dtype: float64
+
+>>>customer age filled with mean
+
+0     25.0
+1     34.0
+2     37.0
+3     45.0
+4     29.0
+5     37.0
+6     38.0
+7     52.0
+8     27.0
+9     41.0
+10    33.0
+11    37.0
+12    48.0
+13    26.0
+14    35.0
+15    42.0
+16    37.0
+17    31.0
+18    39.0
+19    44.0
+Name: customer_age, dtype: float64
+
+>>>Payment_method drop the rows where missing
+
+0     Credit Card
+1             UPI
+2            Cash
+3      Debit Card
+4     Credit Card
+5             UPI
+6            Cash
+8     Credit Card
+9             UPI
+10     Debit Card
+11           Cash
+12    Credit Card
+14            UPI
+15           Cash
+16     Debit Card
+17    Credit Card
+18            UPI
+Name: payment_method, dtype: str
+
+>> after handeled missing values null values in dataframe
+
+transaction_id      0
+date                0
+region              0
+product_category    0
+sales_amount        0
+quantity            0
+customer_age        0
+payment_method      0
+dtype: int64
+
+TASK-3:
+____________________________________________________________-
+
+>>Calculate total sales by region
+
+region
+East     3790.0
+North    6460.0
+South    1900.0
+West     2230.0
+Name: sales_amount, dtype: float64
+
+>>Calculate average sales by product_category
+
+product_category
+Books           508.333333
+Clothing        680.000000
+Electronics    1381.250000
+Home            812.500000
+Name: sales_amount, dtype: float64
+
+>>Group by both region and product_category, calculate total sales and quantity, then use reset_index()
+
+  region product_category  sales_amount  quantity
+0   East            Books         800.0       4.0
+1   East         Clothing         890.0       3.0
+2   East      Electronics        2100.0       1.0
+3  North         Clothing         510.0       3.0
+4  North      Electronics        2700.0       3.0
+5  North             Home        3250.0      12.0
+6  South         Clothing        1900.0       9.0
+7   West            Books         725.0       1.0
+8   West         Clothing         780.0       5.0
+9   West      Electronics         725.0       1.0
+
+>>>>>Display top 3 region-product combinations by sales
+
+region  product_category
+North   Home                3250.0
+        Electronics         2700.0
+East    Electronics         2100.0
+Name: sales_amount, dtype: float64
+
+TASK-4:
+--------------------------------------------------------------------------------------
+>>Create a function sales_range() that returns max - min of sales
+
+region
+East     1720.0
+North     990.0
+South     275.0
+West       55.0
+Name: sales_amount, dtype: float64
+
+>>Use .agg() to calculate multiple metrics by region
+
+       sales_amount                     quantity     
+                sum        mean     max      sum  min
+region
+East         3790.0  947.500000  2100.0      8.0  1.0
+North        6460.0  922.857143  1500.0     18.0  1.0
+South        1900.0  633.333333   725.0      9.0  2.0
+West         2230.0  743.333333   780.0      7.0  1.0
